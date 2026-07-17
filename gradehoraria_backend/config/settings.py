@@ -50,7 +50,6 @@ CORS_ALLOWED_ORIGINS = config(
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 100,
-    # tudo exige token válido por padrão; endpoints de cadastro/login são liberados explicitamente
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
@@ -118,7 +117,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Produção atrás de HTTPS (desligado em DEBUG local automaticamente)
+
 SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=not DEBUG, cast=bool)
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
